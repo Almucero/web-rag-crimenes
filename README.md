@@ -172,5 +172,5 @@ Accede a la aplicación en **`http://127.0.0.1:8001`**.
 ## 8. Equipo (3 alumnos)
 
 - **Álvaro Jiménez Muñoz**
-- `nombre_compañero`
+- **Alexánder Sánchez Jara**
 - `nombre_compañero`
