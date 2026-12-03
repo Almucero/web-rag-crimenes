@@ -1,0 +1,13 @@
+[project]
+name = "web-rag-crimenes"
+version = "0.1.0"
+description = "Aplicación web con RAG integrado usando Open WebUI API y TextGen sobre datos del INE (población extranjera y criminalidad en España)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "httpx>=0.28.0",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.9.0",
+]

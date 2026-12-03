@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio INE · RAG Open WebUI + TextGen</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">RAG</div>
+        <div>
+          <h1>Observatorio INE · Criminalidad y Población Extranjera</h1>
+          <p class="subtitle">API de Open WebUI + TextGen · Datos oficiales 02005.csv (1998–2022) y 61101.csv (2010–2023)</p>
+        </div>
+      </div>
+      <div class="status-pills" id="statusPills">
+        <span class="pill pill-loading">Comprobando Open WebUI y TextGen...</span>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpiStrip">
+      <article class="kpi-card">
+        <span class="kpi-label">Población extranjera (2022)</span>
+        <strong class="kpi-value" id="kpiExt">—</strong>
+        <span class="kpi-meta">INE 02005.csv · 205.500 registros</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Tasa criminalidad nacional (2023)</span>
+        <strong class="kpi-value" id="kpiCrim">—</strong>
+        <span class="kpi-meta">INE 61101.csv · infracciones / 1.000 hab.</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Tasa homicidios nacional (2023)</span>
+        <strong class="kpi-value" id="kpiHom">—</strong>
+        <span class="kpi-meta">Por cada 100.000 habitantes</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Rango CCAA criminalidad (2023)</span>
+        <strong class="kpi-value kpi-small" id="kpiRange">—</strong>
+        <button type="button" class="link-btn" id="openKbModalBtn">Ver base documental en Open WebUI</button>
+      </article>
+    </section>
+
+    <main class="workspace">
+      <div class="controls-bar">
+        <div class="mode-group" role="tablist" aria-label="Modo de consulta">
+          <button type="button" class="mode-btn active" data-mode="rag">Con RAG (Open WebUI)</button>
+          <button type="button" class="mode-btn" data-mode="no_rag">Sin RAG (Solo LLM)</button>
+          <button type="button" class="mode-btn" data-mode="compare">Comparar RAG vs Sin RAG</button>
+        </div>
+        <button type="button" class="ghost-btn" id="clearChatBtn">Limpiar conversación</button>
+      </div>
+
+      <div class="presets-bar" id="presetsBar">
+        <span class="presets-label">Pruebas rápidas:</span>
+      </div>
+
+      <section class="chat-feed" id="chatFeed" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <h2>Consulta los datos estadísticos del INE con trazabilidad</h2>
+          <p>
+            El modo <strong>Con RAG</strong> recupera fragmentos relevantes de los 22 documentos estructurados
+            en la Base de Conocimiento de Open WebUI y genera respuestas citando las fuentes.
+            Usa <strong>Comparar RAG vs Sin RAG</strong> para contrastar respuestas fundamentadas frente a respuestas sin contexto documental.
+          </p>
+        </div>
+      </section>
+
+      <form class="composer" id="chatForm">
+        <textarea
+          id="questionInput"
+          rows="2"
+          placeholder="Ej.: ¿Cuál fue la tasa de criminalidad en Andalucía en 2023 y su población extranjera en 2022?"
+          required
+        ></textarea>
+        <button type="submit" class="send-btn" id="sendBtn">Consultar</button>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="kbModal" class="kb-modal">
+    <div class="kb-modal-header">
+      <div>
+        <h2>Base de Conocimiento en Open WebUI</h2>
+        <p id="kbModalSubtitle" class="subtitle"></p>
+      </div>
+      <button type="button" class="ghost-btn" id="closeKbModalBtn">Cerrar</button>
+    </div>
+    <div class="kb-config-grid" id="kbConfigGrid"></div>
+    <div class="kb-files-list" id="kbFilesList"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

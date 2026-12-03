@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.gguf
+*.bin
+*.safetensors
+.DS_Store
+Thumbs.db
