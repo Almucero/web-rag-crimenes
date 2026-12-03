@@ -163,5 +163,5 @@ Accede a la aplicación en **`http://127.0.0.1:8001`**.
 ## 8. Equipo (3 alumnos)
 
 - **Álvaro Jiménez Muñoz**
-- *[Integrante 2 — pendiente de añadir]*
-- *[Integrante 3 — pendiente de añadir]*
+- `nombre_compañero`
+- `nombre_compañero`
