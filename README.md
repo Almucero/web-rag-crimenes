@@ -48,7 +48,16 @@ flowchart LR
 
 ## 4. Capturas de pantalla
 
-> Pendiente de añadir las capturas finales de la aplicación web, Open WebUI y TextGen en [`docs/screenshots/`](docs/screenshots/).
+### Aplicación Web · Comparativa Con RAG vs Sin RAG y trazabilidad de fuentes
+![Comparativa Con RAG vs Sin RAG en Observatorio INE](docs/screenshots/01_web_comparativa_rag.png)
+
+### Inspección en vivo de la Base de Conocimiento y configuración RAG en Open WebUI
+![Modal de Base de Conocimiento en Open WebUI](docs/screenshots/02_web_base_documental.png)
+
+### Servicios locales conectados: Open WebUI (`:3000`) y TextGen API (`:5000/docs`)
+![Open WebUI local](docs/screenshots/03_openwebui.png)
+
+![API de TextGen Swagger](docs/screenshots/04_textgen_api.png)
 
 ---
 
